@@ -3,14 +3,17 @@ on:
   push:
     branches:
       - main
-
-
 jobs:
   build-and-test-job:
     runs-on: ubuntu-latest
     steps:
         - name: code checkout
           uses: actions/checkout@v7
+        - name: install java\
+          uses : actions/setup-java@v6
+          with:
+            distribution : 'temurin'
+            java-version: '21'
         - name: java available??
           run:  java --version
         - name: mvn available??
