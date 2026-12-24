@@ -70,14 +70,15 @@ jobs:
       - name: docker image push
         run: docker push deena09/deena-jproject:gta
   deploy:
+    needs: build-and-test-job
     runs-on: ubuntu-latest
     steps:
       - name: server-ssh
         uses: appleboy/ssh-action@v1
         with:
-          hosts:
-          username: ubuntu
-          key:
+          hosts: ${{vars.HOST_IP}}
+          username: ec2-user
+          key: ${{secrets.AWS_EC2_KEY}}
           port: 22
           script:  |
             docker pull ${{env.DOCKER_IMAGE_NAME}}
