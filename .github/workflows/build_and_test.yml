@@ -83,9 +83,7 @@ jobs:
           key: ${{ secrets.AWS_EC2_KEY }}
           port: 22
           script: |
-            docker stop ${{ env.DOCKER_CONTAINER_NAME }}
-            docker rm ${{ env.DOCKER_CONTAINER_NAME}}
-            docker rmi ${{ env.Docker_IMAGE_NAME }}
             docker pull ${{ env.Docker_IMAGE_NAME }}
-            docker run -d -p 80:8080 --name ${{ env.DOCKER_CONTAINER_NAME}} ${{ env.Docker_IMAGE_NAME }}
-            
+            docker stop ${{ env.DOCKER_CONTAINER_NAME }} || true
+            docker rm ${{ env.DOCKER_CONTAINER_NAME }} || true
+            docker run -d -p 80:8080 --name ${{ env.DOCKER_CONTAINER_NAME }} ${{ env.Docker_IMAGE_NAME }}
