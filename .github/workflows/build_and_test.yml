@@ -70,6 +70,8 @@ jobs:
       - name: docker image push
         run: docker push deena09/deena-jproject:gta
   deploy:
+    env:
+    DOCKER_CONTAINER_NAME: deena-jproject
     needs: build-and-test-job
     runs-on: ubuntu-latest
     steps:
@@ -81,5 +83,9 @@ jobs:
           key: ${{ secrets.AWS_EC2_KEY }}
           port: 22
           script: |
+            docker stop ${{ env.DOCKER_CONTAINER_NAME }}
+            docker rm ${{ env.DOCKER_CONTAINER_NAME}}
+            docker rmi ${{ env.Docker_IMAGE_NAME }}
             docker pull ${{ env.Docker_IMAGE_NAME }}
-
+            docker run -d -p 80:8080 --name ${{ env.DOCKER_CONTAINER_NAME}} ${{ env.Docker_IMAGE_NAME }}
+            
