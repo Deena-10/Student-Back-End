@@ -14,6 +14,11 @@ public class StudentController {
     StudentService studentService;
 
     @GetMapping("/students")
+    public String greeting(){
+        return "Merry Christmas";
+    }
+
+    @GetMapping("/students")
     public List<Student> getAllStudents(){
         return studentService.getAllStudents();
     }

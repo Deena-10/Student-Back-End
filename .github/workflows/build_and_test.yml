@@ -76,12 +76,10 @@ jobs:
       - name: server-ssh
         uses: appleboy/ssh-action@v1
         with:
-          hosts: ${{vars.HOST_IP}}
+          host: ${{ vars.HOST_IP }}
           username: ec2-user
-          key: ${{secrets.AWS_EC2_KEY}}
+          key: ${{ secrets.AWS_EC2_KEY }}
           port: 22
-          script:  |
-            docker pull ${{env.DOCKER_IMAGE_NAME}}
-           
-                         
+          script: |
+            docker pull ${{ env.Docker_IMAGE_NAME }}
 
