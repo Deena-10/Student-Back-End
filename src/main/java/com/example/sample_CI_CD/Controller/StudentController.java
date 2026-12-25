@@ -9,7 +9,7 @@ public class StudentController {
 
     @GetMapping("/wish")
     public String greeting(){
-        return "Merry Christmas";
+        return "Happy NewYear";
     }
 
 }
