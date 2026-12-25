@@ -71,7 +71,7 @@ jobs:
         run: docker push deena09/deena-jproject:gta
   deploy:
     env:
-    DOCKER_CONTAINER_NAME: deena-jproject
+        DOCKER_CONTAINER_NAME: deena-jproject
     needs: build-and-test-job
     runs-on: ubuntu-latest
     steps:
